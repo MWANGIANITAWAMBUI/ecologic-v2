@@ -1,0 +1,62 @@
+.settings-page {
+  display: flex; flex-direction: column;
+  min-height: 100vh; max-width: 480px; margin: 0 auto; padding-bottom: 90px;
+}
+.settings-header { padding: 20px 16px 12px; text-align: center; }
+.settings-title { font-family: 'Fredoka One', sans-serif; font-size: 26px; color: var(--gold); }
+.settings-sub { color: var(--text-muted); font-size: 13px; }
+
+.settings-sections { display: flex; flex-direction: column; gap: 12px; padding: 8px 16px; }
+
+.settings-card {
+  background: var(--panel-dark); border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md); padding: 16px;
+}
+.settings-card--danger { border-color: rgba(244, 90, 90, 0.3); }
+.settings-card__title { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: var(--text-light); }
+
+/* Field */
+.settings-field { display: flex; flex-direction: column; gap: 6px; }
+.settings-label { font-size: 12px; color: var(--text-muted); }
+.settings-input-row { display: flex; gap: 8px; }
+.settings-input {
+  flex: 1; background: rgba(255,255,255,0.08); border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm); padding: 10px 12px; color: white;
+  font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; outline: none;
+}
+.settings-input:focus { border-color: var(--leaf); }
+
+/* Buttons */
+.settings-btn {
+  padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
+  transition: transform 0.12s, opacity 0.12s; white-space: nowrap;
+}
+.settings-btn:active { transform: scale(0.95); }
+.settings-btn--green  { background: var(--btn-green); color: white; }
+.settings-btn--danger { background: rgba(244, 90, 90, 0.2); color: #f45a5a; border: 1px solid #f45a5a; width: 100%; margin-top: 8px; }
+.settings-btn--confirm { background: #f45a5a; color: white; width: 100%; margin-top: 8px; }
+.settings-btn--cancel  { background: rgba(255,255,255,0.08); color: var(--text-muted); width: 100%; margin-top: 6px; }
+
+/* Stats */
+.settings-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.settings-stat {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); padding: 10px 8px;
+}
+.settings-stat__emoji { font-size: 22px; }
+.settings-stat__value { font-size: 16px; font-weight: 800; color: var(--gold); }
+.settings-stat__label { font-size: 10px; color: var(--text-muted); }
+
+/* How to play */
+.settings-howto { display: flex; flex-direction: column; gap: 10px; }
+.settings-howto__item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-light); }
+.settings-howto__item span { font-size: 20px; flex-shrink: 0; }
+
+/* About */
+.settings-about { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+.settings-version { font-size: 11px; color: var(--text-muted); margin-top: 10px; }
+
+/* Danger */
+.settings-danger-text { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; line-height: 1.5; }
+.settings-reset-done { background: rgba(82, 214, 138, 0.15); border: 1px solid var(--leaf); border-radius: var(--radius-sm); padding: 8px 12px; color: var(--leaf); font-size: 13px; font-weight: 800; margin-bottom: 8px; }

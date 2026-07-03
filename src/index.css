@@ -1,0 +1,199 @@
+/* ============================================================
+   index.css — Global styles and game theme
+   All colours are defined as CSS variables at the top.
+   To change the look of the game, edit values in :root
+   ============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Background layers */
+  --bg-deep:    #0f2318;
+  --bg-mid:     #1a3a28;
+  --bg-surface: #1e4530;
+
+  /* Card colours for each level */
+  --card-blue:   #1a4a7a;
+  --card-blue-border: #2a6aaa;
+  --card-green:  #1a5a2a;
+  --card-green-border: #2a8a3a;
+  --card-purple: #3a1a6a;
+  --card-purple-border: #6a3aaa;
+
+  /* UI colours */
+  --gold:      #f4c542;
+  --gold-dark: #c89e28;
+  --leaf:      #52d68a;
+  --btn-green: #2ea84a;
+  --btn-green-hover: #38c855;
+  --btn-disabled: #3a5a45;
+
+  /* Text */
+  --text-white:  #ffffff;
+  --text-light:  #d4eeda;
+  --text-muted:  #7aaa8a;
+
+  /* Feedback */
+  --success:  #52d68a;
+  --error:    #f45a5a;
+
+  /* Panels */
+  --panel-dark:   rgba(0, 0, 0, 0.35);
+  --panel-border: rgba(255, 255, 255, 0.1);
+
+  /* UI sizing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-white);
+  background: var(--bg-deep);
+  /* Subtle nature-inspired dot pattern */
+  background-image: radial-gradient(circle at 20% 30%, rgba(30, 90, 50, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 70%, rgba(20, 60, 35, 0.4) 0%, transparent 50%);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography ───────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+  line-height: 1.2;
+}
+
+/* ── Shared Layout ────────────────────────────────────── */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 80px; /* space for bottom nav */
+}
+
+/* ── Panels ───────────────────────────────────────────── */
+.panel {
+  background: var(--panel-dark);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform 0.12s, opacity 0.12s;
+  user-select: none;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn-primary {
+  background: var(--btn-green);
+  color: var(--text-white);
+  padding: 14px 28px;
+  font-size: 16px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+.btn-primary:hover { background: var(--btn-green-hover); }
+
+.btn-disabled {
+  background: var(--btn-disabled);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Stars display ────────────────────────────────────── */
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  font-size: 20px;
+  transition: transform 0.3s;
+}
+
+.star.filled { color: var(--gold); }
+.star.empty  { color: rgba(255,255,255,0.2); }
+
+/* ── Score badge (top bar) ────────────────────────────── */
+.score-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel-dark);
+  border: 1px solid var(--panel-border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes starPop {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-shake   { animation: shake 0.5s ease; }
+.animate-pop     { animation: pop 0.3s ease; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-slide-up{ animation: slideUp 0.5s ease forwards; }
+
+/* ── Scrollbar (cosmetic) ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }

@@ -1,0 +1,74 @@
+.level-card {
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(255,255,255,0.15);
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card:not(.level-card--locked):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* Colour variants */
+.level-card--blue   { background: var(--card-blue);   border-color: var(--card-blue-border); }
+.level-card--green  { background: var(--card-green);  border-color: var(--card-green-border); }
+.level-card--purple { background: var(--card-purple); border-color: var(--card-purple-border); }
+
+.level-card--locked {
+  opacity: 0.65;
+  filter: saturate(0.4);
+}
+
+/* Badge */
+.level-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,200,50,0.9);
+  color: #3a2a00;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 3px 12px;
+  border-radius: 100px;
+}
+
+/* Icon */
+.level-card__icon {
+  font-size: 44px;
+  line-height: 1;
+  margin-top: 18px;
+}
+
+/* Text */
+.level-card__name {
+  font-size: 17px;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.level-card__subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+/* Stars */
+.level-card__stars { margin: 4px 0 2px; }
+
+/* Button */
+.level-card__btn {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  margin-top: 4px;
+}

@@ -1,0 +1,158 @@
+.match-game {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.match-game__score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 100px;
+  padding: 8px 20px;
+  justify-content: center;
+}
+
+.match-game__score-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.match-game__score-value {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 24px;
+  color: var(--gold);
+  min-width: 60px;
+  text-align: center;
+}
+
+.match-game__progress {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.match-game__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.match-game__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-game__col-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+/* ── Match Item (shared for both columns) ─────────────── */
+.match-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, opacity 0.2s;
+  position: relative;
+  min-height: 60px;
+  user-select: none;
+}
+
+.match-item__emoji {
+  font-size: 26px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.match-item__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  flex: 1;
+}
+
+.match-item__check {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 14px;
+  color: var(--success);
+  font-weight: 900;
+}
+
+/* ── Draggable (left column) ──────────────────────────── */
+.match-item--draggable {
+  cursor: grab;
+}
+
+.match-item--draggable:hover:not(.match-item--matched) {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+.match-item--draggable:active {
+  cursor: grabbing;
+}
+
+/* ── Drop zone (right column) ─────────────────────────── */
+.match-item--dropzone {
+  cursor: default;
+  border-style: dashed;
+}
+
+.match-item--dropzone:hover:not(.match-item--matched) {
+  background: rgba(82, 214, 138, 0.08);
+  border-color: rgba(82, 214, 138, 0.4);
+}
+
+.match-item--touch-target {
+  border-color: rgba(82, 214, 138, 0.5);
+  background: rgba(82, 214, 138, 0.08);
+}
+
+/* ── Dragging state ───────────────────────────────────── */
+.match-item--dragging {
+  opacity: 0.4;
+  transform: scale(0.97);
+}
+
+/* ── Matched state ────────────────────────────────────── */
+.match-item--matched {
+  background: rgba(82, 214, 138, 0.15);
+  border-color: rgba(82, 214, 138, 0.5);
+  border-style: solid;
+  opacity: 0.75;
+  cursor: default;
+}
+
+.match-item--matched .match-item__label {
+  color: var(--success);
+}
+
+/* ── Error state ──────────────────────────────────────── */
+.match-item--error {
+  border-color: var(--error);
+  background: rgba(244, 90, 90, 0.15);
+}
+
+/* ── Hint text ────────────────────────────────────────── */
+.match-game__hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 4px 0;
+}

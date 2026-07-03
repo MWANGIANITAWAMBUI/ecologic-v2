@@ -1,0 +1,35 @@
+.lb-page {
+  display: flex; flex-direction: column;
+  min-height: 100vh; max-width: 480px; margin: 0 auto; padding-bottom: 80px;
+}
+.lb-header { padding: 20px 16px 12px; text-align: center; }
+.lb-title { font-family: 'Fredoka One', sans-serif; font-size: 26px; color: var(--gold); }
+.lb-sub { color: var(--text-muted); font-size: 13px; }
+
+.lb-filters { display: flex; gap: 8px; padding: 0 16px 12px; }
+.lb-filter-btn {
+  flex: 1; padding: 8px 4px; border-radius: 100px;
+  border: 1px solid var(--panel-border); background: var(--panel-dark);
+  color: var(--text-muted); font-size: 13px; font-weight: 800;
+  cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.15s;
+}
+.lb-filter-btn--active { background: var(--btn-green); color: white; border-color: var(--btn-green); }
+
+.lb-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; }
+.lb-empty__icon { font-size: 48px; }
+.lb-empty__msg { color: var(--text-muted); text-align: center; }
+
+.lb-list { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
+.lb-entry {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel-dark); border: 1px solid var(--panel-border);
+  border-left: 4px solid; border-radius: var(--radius-md); padding: 12px 14px;
+}
+.lb-entry__rank { font-size: 20px; min-width: 36px; text-align: center; }
+.lb-entry__info { flex: 1; }
+.lb-entry__level { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.lb-entry__diff { font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 100px; }
+.lb-entry__date { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.lb-entry__right { text-align: right; }
+.lb-entry__score { font-size: 18px; font-weight: 800; color: var(--gold); }
+.lb-entry__stars { font-size: 12px; }

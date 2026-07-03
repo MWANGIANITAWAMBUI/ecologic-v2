@@ -1,0 +1,25 @@
+.ach-page {
+  display: flex; flex-direction: column;
+  min-height: 100vh; max-width: 480px; margin: 0 auto; padding-bottom: 80px;
+}
+.ach-header { padding: 20px 16px 12px; text-align: center; }
+.ach-title { font-family: 'Fredoka One', sans-serif; font-size: 26px; color: var(--gold); }
+.ach-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 10px; }
+.ach-progress { padding: 0 16px; }
+.ach-progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.ach-progress-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.5s; }
+
+.ach-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+
+.ach-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel-dark); border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md); padding: 14px;
+  opacity: 0.55; transition: opacity 0.2s;
+}
+.ach-card--earned { opacity: 1; border-color: var(--gold); }
+.ach-card__emoji { font-size: 28px; min-width: 36px; text-align: center; }
+.ach-card__info { flex: 1; }
+.ach-card__name { font-weight: 800; font-size: 14px; }
+.ach-card__desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.ach-card__check { color: var(--leaf); font-size: 20px; font-weight: 800; }

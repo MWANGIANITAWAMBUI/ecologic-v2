@@ -1,0 +1,163 @@
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.game-screen--error {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.game-screen__header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.game-screen__back {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  color: var(--text-light);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.game-screen__back:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.game-screen__logo {
+  text-align: center;
+}
+
+.game-screen__logo-eco   { font-family: 'Fredoka One', sans-serif; font-size: 20px; color: #52d68a; }
+.game-screen__logo-logic { font-family: 'Fredoka One', sans-serif; font-size: 20px; color: #f4c542; }
+
+.game-screen__level-badge {
+  background: rgba(244, 197, 66, 0.15);
+  border: 1px solid rgba(244, 197, 66, 0.3);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ── Mode tabs ────────────────────────────────────────── */
+.game-screen__tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 12px;
+}
+
+.game-screen__tab {
+  background: rgba(46, 168, 74, 0.2);
+  border: 1px solid rgba(46, 168, 74, 0.4);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--leaf);
+}
+
+.game-screen__stars-bar {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Body ─────────────────────────────────────────────── */
+.game-screen__body {
+  flex: 1;
+  padding: 8px 16px 24px;
+  overflow-y: auto;
+}
+
+/* ── Difficulty picker ───────────────────────────────── */
+.diff-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 12px;
+}
+.diff-picker__icon { font-size: 64px; }
+.diff-picker__title { font-size: 28px; font-family: 'Fredoka One', sans-serif; color: var(--gold); }
+.diff-picker__sub { color: var(--text-light); font-size: 14px; }
+.diff-picker__choose { color: var(--text-muted); font-size: 13px; margin-top: 8px; }
+.diff-picker__options { display: flex; gap: 12px; width: 100%; margin-top: 8px; }
+
+.diff-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 8px;
+  border: 2px solid var(--diff-color);
+  border-radius: var(--radius-md);
+  background: rgba(0,0,0,0.3);
+  color: var(--text-white);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  font-family: 'Nunito', sans-serif;
+}
+.diff-btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+.diff-btn__emoji { font-size: 28px; }
+.diff-btn__label { font-weight: 800; font-size: 14px; color: var(--diff-color); }
+.diff-btn__pairs { font-size: 11px; color: var(--text-muted); }
+
+/* Difficulty badge in header */
+.game-screen__diff-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+/* Achievement toast */
+.achievement-toast {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.4s ease;
+}
+.achievement-toast__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1a3a28;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 22px;
+  min-width: 240px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.achievement-toast__name { font-size: 10px; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+.achievement-toast__title { font-size: 14px; font-weight: 800; }
